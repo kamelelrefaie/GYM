@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Kamel | Athletic Training Plan</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #11172a;
+      --card: rgba(16, 23, 41, 0.86);
+      --card-2: rgba(10, 16, 30, 0.94);
+      --line: rgba(255,255,255,0.08);
+      --line-strong: rgba(255,255,255,0.12);
+      --text: #eef2ff;
+      --muted: #b7c0d8;
+      --soft: #8ea0c8;
+      --accent: #7c3aed;
+      --accent-2: #22c55e;
+      --warning: #f97316;
+      --shadow: 0 24px 60px rgba(0,0,0,0.34);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(124,58,237,0.18), transparent 26%),
+        radial-gradient(circle at top left, rgba(34,197,94,0.12), transparent 18%),
+        linear-gradient(180deg, #0b1020 0%, #0b1222 100%);
+      line-height: 1.65;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 20px 0 56px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      margin-bottom: 16px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(10,16,30,0.72);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      font-weight: 800;
+      color: white;
+      box-shadow: 0 12px 28px rgba(124,58,237,0.28);
+      flex: 0 0 auto;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--soft);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 13px;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(124,58,237,0.12);
+      color: #fff;
+      border-color: rgba(124,58,237,0.28);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.16), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -50px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(34,197,94,0.18), transparent 60%);
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    .top-row,
+    .profile-grid,
+    .cards-2,
+    .cards-3,
+    .cards-4,
+    .footer-grid,
+    .week-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .top-row {
+      grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+      align-items: stretch;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 17px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .card-inner { padding: 20px; }
+
+    .profile-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .value {
+      font-size: 24px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .section {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: rgba(10, 16, 30, 0.78);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-head {
+      padding: 22px 24px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
+    }
+
+    .section-head h2 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 900px;
+    }
+
+    .section-body {
+      padding: 22px 24px 26px;
+    }
+
+    .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .mini-card {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .mini-card h3, .mini-card h4 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .mini-card p, .mini-card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .friendly {
+      border-left: 4px solid var(--accent-2);
+      background: linear-gradient(180deg, rgba(34,197,94,0.14), rgba(34,197,94,0.05));
+    }
+
+    .warning {
+      border-left: 4px solid var(--warning);
+      background: linear-gradient(180deg, rgba(249,115,22,0.14), rgba(249,115,22,0.05));
+    }
+
+    .success {
+      border-left: 4px solid var(--accent-2);
+      background: linear-gradient(180deg, rgba(34,197,94,0.12), rgba(34,197,94,0.04));
+    }
+
+    ul.clean {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #c084fc);
+      box-shadow: 0 0 0 5px rgba(124,58,237,0.16);
+    }
+
+    .ar-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #93a4cc;
+      font-style: italic;
+      direction: rtl;
+      text-align: left;
+      opacity: 0.95;
+    }
+
+    .week-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .day-box {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 122px;
+    }
+
+    .day-box strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .day-box span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .day-box.active {
+      background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(124,58,237,0.08));
+      border-color: rgba(124,58,237,0.34);
+    }
+
+    .session-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .session-head h3 {
+      font-size: 24px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 100%;
+    }
+
+    .table-wrap {
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.02);
+    }
+
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      background: rgba(255,255,255,0.04);
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .exercise {
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .small-note {
+      margin-top: 14px;
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    .signature {
+      text-align: center;
+      color: var(--soft);
+      font-size: 13px;
+      margin-top: 18px;
+    }
+
+    .copyright {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      text-align: center;
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1180px) {
+      .week-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 980px) {
+      .top-row,
+      .cards-3,
+      .cards-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-2 { grid-template-columns: 1fr 1fr; }
+
+      .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .topbar-inner {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 18px, 1000px);
+        padding-top: 14px;
+        padding-bottom: 34px;
+      }
+
+      .topbar {
+        top: 8px;
+        margin-bottom: 12px;
+      }
+
+      .topbar-inner {
+        padding: 12px;
+        border-radius: 16px;
+      }
+
+      .nav-links {
+        width: 100%;
+      }
+
+      .nav-links a {
+        flex: 1 1 calc(50% - 8px);
+        text-align: center;
+      }
+
+      .hero {
+        padding: 22px;
+        border-radius: 24px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .hero p.lead {
+        font-size: 15px;
+      }
+
+      .section {
+        border-radius: 22px;
+      }
+
+      .section-head,
+      .section-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .section-head h2 {
+        font-size: 24px;
+      }
+
+      .profile-grid,
+      .cards-2,
+      .cards-3,
+      .cards-4,
+      .week-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-item,
+      .mini-card,
+      .day-box {
+        border-radius: 18px;
+      }
+
+      .session-head {
+        align-items: flex-start;
+      }
+
+      .pill {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+
+      table.responsive-table,
+      table.responsive-table thead,
+      table.responsive-table tbody,
+      table.responsive-table th,
+      table.responsive-table td,
+      table.responsive-table tr {
+        display: block;
+        width: 100%;
+      }
+
+      table.responsive-table thead {
+        display: none;
+      }
+
+      table.responsive-table {
+        background: transparent;
+      }
+
+      table.responsive-table tbody {
+        display: grid;
+        gap: 12px;
+      }
+
+      table.responsive-table tr {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 18px;
+        padding: 12px;
+      }
+
+      table.responsive-table td {
+        border: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        padding: 10px 0;
+        display: grid;
+        grid-template-columns: minmax(88px, 108px) 1fr;
+        gap: 12px;
+        align-items: start;
+      }
+
+      table.responsive-table td:last-child {
+        border-bottom: 0;
+      }
+
+      table.responsive-table td::before {
+        content: attr(data-label);
+        color: var(--soft);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      table.responsive-table td .ar-note {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-copy strong { font-size: 13px; }
+      .brand-copy span { font-size: 11px; }
+      .badge { font-size: 12px; padding: 7px 11px; }
+      .hero h1 { font-size: 30px; }
+      .value { font-size: 21px; }
+      .section-head h2 { font-size: 22px; }
+      .session-head h3 { font-size: 20px; }
+      .nav-links a { flex: 1 1 100%; }
+      table.responsive-table td {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">K</div>
+          <div class="brand-copy">
+            <strong>Kamel Training Plan</strong>
+            <span>Responsive portal-ready layout</span>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#overview">Overview</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#sessions">Sessions</a>
+          <a href="#nutrition">Nutrition</a>
+          <a href="#trainer-note">Trainer Note</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="hero" id="overview">
+      <div class="top-row">
+        <div>
+          <div class="badges">
+            <span class="badge">3-Day Training Split</span>
+            <span class="badge">Athletic Physique Goal</span>
+            <span class="badge">Built Around Friday Football</span>
+          </div>
+          <h1>Kamel's Athletic Training Plan</h1>
+          <p class="lead">
+            A clean, balanced gym plan focused on building an athletic body, visible muscle,
+            better shoulder stability, and stronger overall performance without heavy bulk
+            or slowing down on the pitch.
+          </p>
+          <p class="small-note">
+            This page is meant to help me stay organized and communicate clearly with my coach.
+            It is not meant to replace professional coaching or my trainer's judgment.
+          </p>
+          <span class="ar-note">"الخطة دي هدفها التنظيم والتواصل مع الكابتن، مش استبدال رأيه أو شغله."</span>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="profile-grid">
+              <div class="profile-item">
+                <div class="label">Name</div>
+                <div class="value">Kamel</div>
+              </div>
+              <div class="profile-item">
+                <div class="label">Age</div>
+                <div class="value">26</div>
+              </div>
+              <div class="profile-item">
+                <div class="label">Schedule</div>
+                <div class="value">Sat / Mon / Wed</div>
+              </div>
+              <div class="profile-item">
+                <div class="label">Main Goal</div>
+                <div class="value">Lean + Athletic</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Context & Focus</h2>
+        <p>
+          Because of Erb's palsy since birth, the priority is not just muscle gain.
+          The real focus is muscle development, left-right balance, shoulder and scapular stability,
+          good movement quality, and staying safe while keeping football performance sharp.
+        </p>
+      </div>
+      <div class="section-body">
+        <div class="cards-4">
+          <div class="mini-card">
+            <h4>Build Muscle</h4>
+            <p>Enough training volume for visible progress without chasing excessive size.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Stay Athletic</h4>
+            <p>Lower-body structure supports speed, movement quality, and football performance.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Protect the Shoulder</h4>
+            <p>Exercise choices reduce stress on the right shoulder and prioritize control.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Improve Balance</h4>
+            <p>Unilateral work helps both sides stay matched without letting the stronger side dominate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Key Rules</h2>
+        <p>These are the most important execution rules for safety, balance, and consistent progress.</p>
+      </div>
+      <div class="section-body">
+        <div class="cards-2">
+          <div class="mini-card">
+            <h3>Right Side Sets the Limit</h3>
+            <p>
+              In every unilateral movement, start with the right side. The left side only matches the same weight and reps.
+              Do not let the left side outperform the right.
+            </p>
+            <span class="ar-note">"اليمين هو اللي يحدد الوزن والعدات، والشمال يساويه فقط."</span>
+          </div>
+
+          <div class="mini-card">
+            <h3>No Failure in Month 1</h3>
+            <p>
+              Keep 2–3 reps in reserve on almost every set during the first month.
+              The goal is clean technique, not grinding.
+            </p>
+            <span class="ar-note">"سيب 2–3 عدات في الخزان، وممنوع الفشل العضلي أول شهر."</span>
+          </div>
+
+          <div class="mini-card warning">
+            <h3>Stop Signs</h3>
+            <p>
+              Any shoulder pain, numbness, shifting, instability, or pain above 3/10 means stop that exercise and move on.
+            </p>
+            <span class="ar-note">"أي ألم كتف أو تنميل أو إحساس إن الكتف بيهرب = وقف التمرين."</span>
+          </div>
+
+          <div class="mini-card warning">
+            <h3>Exercises to Avoid for Now</h3>
+            <ul class="clean">
+              <li>Heavy Barbell Bench Press</li>
+              <li>Barbell Overhead Press</li>
+              <li>Dips</li>
+              <li>Pull-Up / Chin-Up</li>
+              <li>Upright Row</li>
+              <li>Behind-the-Neck Pulldown / Press</li>
+            </ul>
+            <span class="ar-note">"أي حركة تخلي الكتف اليمين يطلع لقدام أو يفلت تتشال حاليًا."</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="section-head">
+        <h2>Weekly Layout</h2>
+        <p>The split is designed around Friday football so the legs can get stronger without feeling heavy before playing.</p>
+      </div>
+      <div class="section-body">
+        <div class="week-grid">
+          <div class="day-box active">
+            <strong>Saturday</strong>
+            <span>Upper Body + Back + Shoulder Rehab</span>
+          </div>
+          <div class="day-box">
+            <strong>Sunday</strong>
+            <span>Rest or Light Walking</span>
+          </div>
+          <div class="day-box active">
+            <strong>Monday</strong>
+            <span>Lower Body Strength</span>
+          </div>
+          <div class="day-box">
+            <strong>Tuesday</strong>
+            <span>Rest</span>
+          </div>
+          <div class="day-box active">
+            <strong>Wednesday</strong>
+            <span>Athletic Full Body</span>
+          </div>
+          <div class="day-box">
+            <strong>Friday</strong>
+            <span>Football / 5-a-side</span>
+          </div>
+        </div>
+        <p class="small-note">
+          If Friday football ends very late and sleep is poor, Saturday should be lighter or moved later in the day.
+        </p>
+        <span class="ar-note">"لو نمت قليل بعد الجمعة، تمرينة السبت تبقى أخف أو تتأجل."</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Pre-Workout Warm-Up</h2>
+        <p>Keep this warm-up before every gym session. It prepares the shoulders, scapula, and core without wasting energy.</p>
+      </div>
+      <div class="section-body">
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Exercise</th>
+                <th>Sets / Time</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="exercise" data-label="Exercise">Brisk Walk or Bike</td>
+                <td data-label="Sets / Time">5 min</td>
+                <td data-label="Notes">General warm-up</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Shoulder Circles</td>
+                <td data-label="Sets / Time">10 forward + 10 backward</td>
+                <td data-label="Notes">Slow and controlled</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Scapular Wall Slide</td>
+                <td data-label="Sets / Time">2 × 10</td>
+                <td data-label="Notes">Use a smooth, pain-free range</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Band / Cable External Rotation</td>
+                <td data-label="Sets / Time">2 × 12 each arm</td>
+                <td data-label="Notes">Very light</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Face Pull</td>
+                <td data-label="Sets / Time">2 × 15</td>
+                <td data-label="Notes">Light and controlled</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Dead Bug or Plank</td>
+                <td data-label="Sets / Time">2 × 20–30 sec</td>
+                <td data-label="Notes">Core activation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">If no band is available, use the lightest cable setting.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sessions">
+      <div class="section-head">
+        <h2>Saturday — Upper Body + Back + Shoulder Rehab</h2>
+        <p>A moderate session, especially if Friday football finished late.</p>
+      </div>
+      <div class="section-body">
+        <div class="session-head">
+          <h3>Saturday Session</h3>
+          <span class="pill">Avoid heavy barbell pressing here</span>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Exercise</th>
+                <th>Sets × Reps</th>
+                <th>Main Purpose</th>
+                <th>Important Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="exercise" data-label="Exercise">Chest-Supported Row</td>
+                <td data-label="Sets × Reps">4 × 8–12</td>
+                <td data-label="Main Purpose">Upper-back strength and stability</td>
+                <td data-label="Important Note">Priority movement for posture and control</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Machine Chest Press (Neutral Grip)</td>
+                <td data-label="Sets × Reps">3 × 8–12</td>
+                <td data-label="Main Purpose">Safer chest pressing pattern</td>
+                <td data-label="Important Note">Do not lock out aggressively<span class="ar-note">"من غير فرد كوع عنيف."</span></td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Lat Pulldown (Neutral Grip)</td>
+                <td data-label="Sets × Reps">3 × 10–12</td>
+                <td data-label="Main Purpose">Lats and shoulder-friendly pulling</td>
+                <td data-label="Important Note">Pull to upper chest, not behind the neck</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Seated Cable Row (One-Arm)</td>
+                <td data-label="Sets × Reps">3 × 10 each arm</td>
+                <td data-label="Main Purpose">Unilateral back balance</td>
+                <td data-label="Important Note">Start with the right side<span class="ar-note">"ابدأ باليمين."</span></td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Incline Dumbbell Press or Machine Incline</td>
+                <td data-label="Sets × Reps">2–3 × 10</td>
+                <td data-label="Main Purpose">Upper chest</td>
+                <td data-label="Important Note">Only if the shoulder feels comfortable</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Cable Lateral Raise</td>
+                <td data-label="Sets × Reps">2 × 12 each arm</td>
+                <td data-label="Main Purpose">Delts</td>
+                <td data-label="Important Note">Stay in a comfortable range with no compensation</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Rope Triceps Pressdown</td>
+                <td data-label="Sets × Reps">2 × 12–15</td>
+                <td data-label="Main Purpose">Triceps</td>
+                <td data-label="Important Note">No hard elbow lockout</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Cable Curl (One-Arm)</td>
+                <td data-label="Sets × Reps">2 × 12 each arm</td>
+                <td data-label="Main Purpose">Biceps balance</td>
+                <td data-label="Important Note">Right side first</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Pallof Press</td>
+                <td data-label="Sets × Reps">3 × 12 each side</td>
+                <td data-label="Main Purpose">Core stability</td>
+                <td data-label="Important Note">Control rotation the whole time</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Monday — Lower Body Strength</h2>
+        <p>This is the main leg day because it is far enough from Friday football.</p>
+      </div>
+      <div class="section-body">
+        <div class="session-head">
+          <h3>Monday Session</h3>
+          <span class="pill">Main strength day for legs</span>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Exercise</th>
+                <th>Sets × Reps</th>
+                <th>Main Purpose</th>
+                <th>Important Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="exercise" data-label="Exercise">Leg Press</td>
+                <td data-label="Sets × Reps">4 × 8–12</td>
+                <td data-label="Main Purpose">Primary lower-body strength</td>
+                <td data-label="Important Note">Use good technique before chasing load</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Romanian Deadlift (Dumbbells)</td>
+                <td data-label="Sets × Reps">3 × 8–10</td>
+                <td data-label="Main Purpose">Hamstrings and posterior chain</td>
+                <td data-label="Important Note">Keep the back stable throughout</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Bulgarian Split Squat or Walking Lunges</td>
+                <td data-label="Sets × Reps">3 × 8 each leg</td>
+                <td data-label="Main Purpose">Single-leg strength</td>
+                <td data-label="Important Note">If difficult, use a standard split squat first</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Seated / Lying Leg Curl</td>
+                <td data-label="Sets × Reps">3 × 10–12</td>
+                <td data-label="Main Purpose">Hamstrings</td>
+                <td data-label="Important Note">Important for speed and injury resilience</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Calf Raises</td>
+                <td data-label="Sets × Reps">4 × 12–15</td>
+                <td data-label="Main Purpose">Calves and lower-leg power</td>
+                <td data-label="Important Note">Useful for football movement</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">One-Arm Cable Row</td>
+                <td data-label="Sets × Reps">3 × 10 each arm</td>
+                <td data-label="Main Purpose">Upper-body balance</td>
+                <td data-label="Important Note">Right side first</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Incline Push-Up</td>
+                <td data-label="Sets × Reps">3 × 8–12</td>
+                <td data-label="Main Purpose">Chest and shoulder-friendly pressing</td>
+                <td data-label="Important Note">Cleaner than floor push-ups for now</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Farmer Carry</td>
+                <td data-label="Sets × Reps">3 × 20 m</td>
+                <td data-label="Main Purpose">Grip, posture, trunk control</td>
+                <td data-label="Important Note">Shoulders down, chest open<span class="ar-note">"خلي الكتف لتحت وصدرك مفتوح."</span></td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Plank</td>
+                <td data-label="Sets × Reps">3 × 30–45 sec</td>
+                <td data-label="Main Purpose">Core stability</td>
+                <td data-label="Important Note">Simple and strict</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">
+          If Farmer Carry irritates the right shoulder or feels unstable, replace it with a very light Suitcase Carry or remove it.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Wednesday — Athletic Full Body</h2>
+        <p>This session keeps strength, movement quality, and physique progress without crushing the legs before Friday.</p>
+      </div>
+      <div class="section-body">
+        <div class="session-head">
+          <h3>Wednesday Session</h3>
+          <span class="pill">Speed and quality over fatigue</span>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Exercise</th>
+                <th>Sets × Reps</th>
+                <th>Main Purpose</th>
+                <th>Important Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="exercise" data-label="Exercise">Box Jump or Squat Jump</td>
+                <td data-label="Sets × Reps">4 × 3</td>
+                <td data-label="Main Purpose">Power and explosiveness</td>
+                <td data-label="Important Note">Keep every rep crisp and fast</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Goblet Squat</td>
+                <td data-label="Sets × Reps">3 × 10</td>
+                <td data-label="Main Purpose">Squat pattern and leg strength</td>
+                <td data-label="Important Note">Moderate load only</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Hip Thrust</td>
+                <td data-label="Sets × Reps">3 × 8–12</td>
+                <td data-label="Main Purpose">Glutes for speed and stability</td>
+                <td data-label="Important Note">Strong squeeze at the top</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Step-Up</td>
+                <td data-label="Sets × Reps">3 × 8 each leg</td>
+                <td data-label="Main Purpose">Single-leg control</td>
+                <td data-label="Important Note">Very useful for football movement</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Landmine Press (One-Arm)</td>
+                <td data-label="Sets × Reps">3 × 8 each arm</td>
+                <td data-label="Main Purpose">Shoulder-friendly pressing</td>
+                <td data-label="Important Note">Better choice than overhead pressing<span class="ar-note">"أفضل من الضغط فوق الرأس."</span></td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Neutral-Grip Lat Pulldown</td>
+                <td data-label="Sets × Reps">3 × 10–12</td>
+                <td data-label="Main Purpose">Back strength</td>
+                <td data-label="Important Note">Controlled tempo</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Pec Deck or Cable Fly</td>
+                <td data-label="Sets × Reps">2 × 12</td>
+                <td data-label="Main Purpose">Chest isolation</td>
+                <td data-label="Important Note">Only if the shoulder feels good</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Face Pull</td>
+                <td data-label="Sets × Reps">3 × 15</td>
+                <td data-label="Main Purpose">Rear delts and scapular support</td>
+                <td data-label="Important Note">High-priority rehab support</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">External Rotation (Cable)</td>
+                <td data-label="Sets × Reps">2 × 12 each arm</td>
+                <td data-label="Main Purpose">Rotator cuff support</td>
+                <td data-label="Important Note">Light and strict</td>
+              </tr>
+              <tr>
+                <td class="exercise" data-label="Exercise">Hanging Knee Raise or Reverse Crunch</td>
+                <td data-label="Sets × Reps">3 × 10–15</td>
+                <td data-label="Main Purpose">Core</td>
+                <td data-label="Important Note">Choose the option that feels safest for the shoulder</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">
+          If a landmine setup is not available, use a very light machine shoulder press in a comfortable range, or skip pressing there during the first month.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Progression Rules</h2>
+        <p>Progress should be steady and controlled, especially for the right shoulder and unilateral work.</p>
+      </div>
+      <div class="section-body">
+        <div class="cards-2">
+          <div class="mini-card success">
+            <h3>How to Increase Load</h3>
+            <ul class="clean">
+              <li>Use relatively easy weights in the first 2 weeks.</li>
+              <li>For an 8–12 range, increase only when all sets reach 12 reps with clean technique.</li>
+              <li>Increase more slowly on dumbbells and cable work.</li>
+              <li>Take a lighter week every 4 weeks by reducing weights around 20%.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Simple Example</h3>
+            <p>
+              If a movement is programmed for 3 sets of 8–12 and you get <strong>12 / 12 / 11</strong>, do not increase yet.
+              <br /><br />
+              Once you can perform <strong>12 / 12 / 12</strong> with good control, increase by the smallest possible amount.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Post-Workout Cooldown</h2>
+        <p>Keep it short and smooth. The goal is recovery, not aggressive stretching.</p>
+      </div>
+      <div class="section-body">
+        <div class="cards-2">
+          <div class="mini-card">
+            <ul class="clean">
+              <li>Chest stretch on wall — 30 sec each side</li>
+              <li>Light lat stretch — 30 sec</li>
+              <li>Hip flexor stretch — 30 sec each leg</li>
+              <li>Deep breathing — 1 min</li>
+            </ul>
+          </div>
+          <div class="mini-card warning">
+            <h3>Important</h3>
+            <p>
+              Do not force the right arm into aggressive stretching, especially if elbow extension differs from the left side.
+            </p>
+            <span class="ar-note">"ماتشدش الدراع اليمين بعنف."</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nutrition">
+      <div class="section-head">
+        <h2>Nutrition</h2>
+        <p>Nutrition matters a lot here. The goal is to gain clean bodyweight and support both gym training and football.</p>
+      </div>
+      <div class="section-body">
+        <div class="cards-3">
+          <div class="mini-card">
+            <h3>Main Goal</h3>
+            <p>Move from 60 kg toward roughly 64–66 kg over the first 3 months without unnecessary fat gain.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Daily Targets</h3>
+            <ul class="clean">
+              <li>Protein: 100–130 g per day</li>
+              <li>3 main meals + 1–2 snacks</li>
+              <li>High enough carbs for training and football</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Weekly Scale Trend</h3>
+            <p>Aim to gain about 0.25–0.5 kg per week.</p>
+          </div>
+        </div>
+
+        <div class="cards-2" style="margin-top: 16px;">
+          <div class="mini-card">
+            <h3>Simple Day of Eating</h3>
+            <ul class="clean">
+              <li><strong>Breakfast:</strong> 3 eggs + bread or oats + cheese or yogurt + banana</li>
+              <li><strong>Snack:</strong> milk + banana + peanut butter or nuts</li>
+              <li><strong>Lunch:</strong> rice or pasta or potatoes + chicken or meat or fish + vegetables + olive oil</li>
+              <li><strong>Pre-workout:</strong> banana + coffee, or dates + yogurt</li>
+              <li><strong>Post-workout:</strong> a meal with protein and carbs</li>
+              <li><strong>Dinner:</strong> potatoes or bread + protein + yogurt or milk</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>If Bodyweight Stalls</h3>
+            <p>
+              If the scale does not move after 2 weeks, add one small meal or increase rice, pasta, oats, bread, or potatoes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Recovery & Sleep</h2>
+        <p>Recovery is one of the main reasons this plan will either work well or feel flat.</p>
+      </div>
+      <div class="section-body">
+        <div class="cards-2">
+          <div class="mini-card">
+            <h3>Sleep Target</h3>
+            <p>Try to get 7–9 hours of sleep per night.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Important Reminder</h3>
+            <p>Poor sleep will slow weight gain, reduce performance, and increase injury risk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Expected 6-Week Markers</h2>
+        <p>These are realistic signs that the plan is working if training, food, and sleep stay consistent.</p>
+      </div>
+      <div class="section-body">
+        <div class="cards-2">
+          <div class="mini-card success">
+            <ul class="clean">
+              <li>Bodyweight up by around 1.5–3 kg</li>
+              <li>Pressing strength noticeably improved</li>
+              <li>Better shoulder control and stability</li>
+            </ul>
+          </div>
+          <div class="mini-card success">
+            <ul class="clean">
+              <li>More visible chest and back development</li>
+              <li>Stronger legs without feeling heavy in football</li>
+              <li>Cleaner technique and more training confidence</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trainer-note">
+      <div class="section-head">
+        <h2>Note for My Trainer</h2>
+        <p>This page is here to keep my routine clear, structured, and easy to review.</p>
+      </div>
+      <div class="section-body">
+        <div class="mini-card friendly">
+          <h3>Friendly Context</h3>
+          <p>
+            Coach, this is just a clean written version of the structure I want to follow so I can stay consistent and communicate better.
+            I still fully value your coaching, feedback, exercise choices, and adjustments based on what you see in person.
+          </p>
+          <span class="ar-note">"دي مجرد نسخة منظمة تساعدني ألتزم وأوضح الصورة، ومش بديلة عن رأي الكابتن أو توجيهه."</span>
+        </div>
+
+        <p class="signature">Prepared for review, tracking, and better communication.</p>
+        <div class="copyright">© 2026 Kamel. All rights reserved.</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
